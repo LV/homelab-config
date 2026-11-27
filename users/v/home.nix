@@ -10,6 +10,7 @@
     ../../modules/home/pi.nix
     ../../modules/home/tmux.nix
     ../../modules/home/neovim.nix
+    ../../modules/home/go.nix
   ];
 
   home = {
@@ -20,7 +21,6 @@
       delta
       gnumake
       glow
-      go
       lazygit
       nodejs
       python3
