@@ -78,6 +78,13 @@ in
               description = "Diagram and whiteboard editor";
             };
           }
+          {
+            OpenWebUI = {
+              href = "https://${host}:8080";
+              icon = "open-webui.png";
+              description = "Chat UI";
+            };
+          }
         ];
       }
       {

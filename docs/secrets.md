@@ -116,3 +116,56 @@ The password file is only the **initial** password: Grafana applies it once,
 when it creates the admin user. After changing the password in the UI, the
 file is stale. Never change or delete the secret key, or Grafana can no longer
 decrypt data it stored. Back up both files together with `/var/lib/grafana`.
+
+## Open WebUI
+
+- **Path:** `/var/lib/secrets/open-webui.env`
+- **What:** the OpenCode Go API key, the key Open WebUI signs sessions with,
+  and the password for the first admin account
+- **Used by:** `open-webui` module (`services.open-webui.environmentFile`)
+
+Three variables in one file. Generate the two keys here and paste the Go key;
+Pi already holds one, in `~/.pi/agent/auth.json`, and a dedicated workspace key
+from the OpenCode console works just as well.
+
+```bash
+python3 -c 'import json; print(json.load(open("/home/v/.pi/agent/auth.json"))["opencode-go"]["key"])'
+openssl rand -hex 32       # WEBUI_SECRET_KEY
+openssl rand -base64 24    # WEBUI_ADMIN_PASSWORD
+```
+
+```bash
+sudo install -d -m 700 /var/lib/secrets
+sudo sh -c 'umask 077; cat > /var/lib/secrets/open-webui.env'
+# paste the three lines, Enter, Ctrl+D:
+OPENAI_API_KEYS=<oc_sk_...>
+WEBUI_SECRET_KEY=<hex>
+WEBUI_ADMIN_PASSWORD=<password>
+```
+
+Keep the admin password somewhere else before you close the terminal: like
+Grafana's, it is applied **once**, when the account is created, and the file is
+stale afterwards. `WEBUI_SECRET_KEY` is the opposite: change it and every
+session is invalidated. `OPENAI_API_KEYS` is a `;`-separated list, one key per
+provider, in the same order as `OPENAI_API_BASE_URLS` in the module.
+
+The service fails to start if this file is missing; chat also needs it, since
+the admin account is created from it on first run.
+
+## SearXNG
+
+- **Path:** `/var/lib/secrets/searxng.env`
+- **What:** the key SearXNG signs cookies and rate-limit tokens with
+- **Used by:** `searx` module (`services.searx.environmentFile`, substituted
+  into `settings.yml` by `searx-init`)
+
+Any random hex string works; it never leaves the host.
+
+```bash
+openssl rand -hex 32      # copy the output
+sudo sh -c 'umask 077; cat > /var/lib/secrets/searxng.env'
+SEARXNG_SECRET_KEY=<paste>
+```
+
+Hex only: the value is substituted into a JSON document, so quotes or `$`
+characters would break the settings file.

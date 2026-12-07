@@ -13,8 +13,9 @@
 - [ ] **Backups** — Hetzner Storage Box BX11 (€3.20/mo) + restic; enable
       automatic snapshots. Now urgent: server holds irreplaceable data.
       Include: `/home/v` (Obsidian vault), Forgejo, Jellyfin, Sonarr, Radarr,
-      Prowlarr, qBittorrent, Syncthing, Grafana, ntfy (user DB) state, and
-      `/var/lib/secrets` (Grafana's secret key can't be regenerated).
+      Prowlarr, qBittorrent, Syncthing, Grafana, ntfy (user DB) state,
+      Open WebUI (chats, prompts, uploads), and `/var/lib/secrets` (Grafana's
+      secret key can't be regenerated).
       Exclude: `/srv/media`
       After each successful run, ping a second healthchecks.io check
       (period 1 day, grace 1 day), so a stale backup alerts from outside
