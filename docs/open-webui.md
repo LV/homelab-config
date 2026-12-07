@@ -111,17 +111,50 @@ and add that engine's key to `/var/lib/secrets/open-webui.env` (for Kagi:
 one to three search queries per search-enabled turn, so a metered engine is
 billed per query, not per turn.
 
-## Prompts
+## Prompts and skills
 
-Open WebUI Prompt objects become slash commands: the prompt's `command` field
-is the text you type after `/`. They are rows in Open WebUI's database, not
-files in this repository, so create them once in the UI (**Workspace → Prompts
-→ New**) and they survive rebuilds and reboots. The module cannot create them.
+Both hold reusable instruction text, both live in Open WebUI's database rather
+than in this repository, and both survive rebuilds. They differ in where the
+text ends up:
 
-Personal instruction text belongs with the rest of it, in the dotfiles under
-`config/pi/skills/` — the same tree `modules/home/pi.nix` installs — not here.
-Copy a skill's body into the prompt content when creating it; front matter and
-the tool-specific parts can go.
+| | Prompt | Skill |
+|---|---|---|
+| created in | **Workspace → Prompts** | **Workspace → Skills** |
+| invoked with | `/command` | `$name` |
+| text becomes | the user message, visible in the transcript | a **system** message, `append`ed |
+| re-applied after the first turn | yes, it is message text in the history | yes, the `$name` mention stays in the stored message and is resolved again on every turn |
+| size limit | none | 20 000 characters of injected content; a mention bypasses the 5 000-character preview cap |
+| files | text only | a folder with `SKILL.md` plus supporting files, importable as-is |
+
+For instruction-only text that is already a `SKILL.md` in the dotfiles under
+`config/pi/skills/` — the tree `modules/home/pi.nix` installs — import the
+folder as a Skill rather than pasting a copy into a Prompt: one artifact, system
+-level authority, and the transcript stays readable. Use a Prompt when the `/`
+trigger matters or the text is a snippet to edit before sending.
+
+Skills that are not mentioned contribute only a name and description line to
+the system prompt, so keeping several around costs almost nothing.
+
+## Code interpreter
+
+Running a code block from the chat executes it **in your browser**, not on this
+host: `CODE_INTERPRETER_ENGINE` defaults to `pyodide`, and the frontend ships
+the whole runtime (509 MB, 304 wheels including `numpy`, `pandas`,
+`matplotlib`, `scipy`, `sympy`, `micropip`). Nothing server-side is configured
+and nothing here needs to be.
+
+So the host takes no CPU, the sandbox has no filesystem or network path to this
+machine, and failures show up in the browser console rather than
+`journalctl -u open-webui`.
+
+There is nothing to switch on: `code_execution.enable` defaults to true. The
+**Run** button appears in the header of a code block whose fence says `python`
+or `py` (or that has no fence and looks like Python), next to Collapse; output,
+including matplotlib figures, renders inside the block. A `javascript` or
+`bash` fence gets no button.
+
+Server-side execution is a different feature (`jupyter` via
+`CODE_EXECUTION_JUPYTER_URL`, or Open Terminal); neither is deployed.
 
 ## Uploads and PDFs
 
