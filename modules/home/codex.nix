@@ -13,6 +13,7 @@
   };
 
   # Every 5 min, start Codex's 5-hour window if none is running; see scripts/codex-kickstart.pl.
+  # No timer is installed while the subscription is inactive; re-add one to resume it.
   systemd.user.services.codex-kickstart = {
     Unit.Description = "Start the Codex 5-hour window if none is running";
     Service = {
@@ -20,12 +21,5 @@
       ExecStart = "${pkgs.perl}/bin/perl ${../../scripts/codex-kickstart.pl}";
       Environment = "PATH=${lib.makeBinPath [ config.programs.codex.package ]}";
     };
-  };
-  systemd.user.timers.codex-kickstart = {
-    Timer = {
-      OnCalendar = "*:0/5";
-      Persistent = true;
-    };
-    Install.WantedBy = [ "timers.target" ];
   };
 }
