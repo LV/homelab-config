@@ -130,9 +130,12 @@ from the OpenCode console works just as well.
 
 ```bash
 python3 -c 'import json; print(json.load(open("/home/v/.pi/agent/auth.json"))["opencode-go"]["key"])'
-openssl rand -hex 32       # WEBUI_SECRET_KEY
-openssl rand -base64 24    # WEBUI_ADMIN_PASSWORD
+od -An -tx1 -N32 /dev/urandom | tr -d ' \n'   # WEBUI_SECRET_KEY
+head -c 24 /dev/urandom | base64 -w0          # WEBUI_ADMIN_PASSWORD
 ```
+
+No `openssl` on this host, hence `od` and `base64`; `openssl rand -hex 32`
+produces the same shape of value where it is installed.
 
 ```bash
 sudo install -d -m 700 /var/lib/secrets
@@ -150,7 +153,8 @@ session is invalidated. `OPENAI_API_KEYS` is a `;`-separated list, one key per
 provider, in the same order as `OPENAI_API_BASE_URLS` in the module.
 
 The service fails to start if this file is missing; chat also needs it, since
-the admin account is created from it on first run.
+the admin account is created from it on first run. The account is
+`v@homelab.local`, set by `WEBUI_ADMIN_EMAIL` in the module.
 
 ## SearXNG
 
@@ -162,7 +166,7 @@ the admin account is created from it on first run.
 Any random hex string works; it never leaves the host.
 
 ```bash
-openssl rand -hex 32      # copy the output
+od -An -tx1 -N32 /dev/urandom | tr -d ' \n'   # copy the output
 sudo sh -c 'umask 077; cat > /var/lib/secrets/searxng.env'
 SEARXNG_SECRET_KEY=<paste>
 ```

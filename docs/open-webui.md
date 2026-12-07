@@ -12,6 +12,16 @@ HTTPS is not cosmetic: pasting an image from the clipboard and the async
 clipboard API both require a secure context, so use the tailnet URL rather than
 `http://127.0.0.1:8080` when you want to paste screenshots.
 
+## Signing in
+
+The account is `v@homelab.local`, created from `WEBUI_ADMIN_EMAIL` on the first
+start. Its password is `WEBUI_ADMIN_PASSWORD` in
+`/var/lib/secrets/open-webui.env`; that value is applied **once**, so changing
+the file later does nothing — change the password in Settings → Account.
+
+Signups are closed from the first start (`ENABLE_SIGNUP=False`), so there is no
+window to create another account. `POST /api/v1/auths/signup` answers 403.
+
 ## State
 
 Everything durable lives in `/var/lib/open-webui` (a symlink to
