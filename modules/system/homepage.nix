@@ -82,7 +82,7 @@ in
             OpenWebUI = {
               href = "https://${host}:8080";
               icon = "open-webui.png";
-              description = "Chat UI";
+              description = "AI chat";
             };
           }
         ];
