@@ -12,7 +12,8 @@
 ## Next up
 - [ ] **Backups** — Hetzner Storage Box BX11 (€3.20/mo) + restic; enable
       automatic snapshots. Now urgent: server holds irreplaceable data.
-      Include: `/home/v` (Obsidian vault), Forgejo, Jellyfin, Sonarr, Radarr,
+      Include: `/home/v` (Obsidian vault), `/var/lib/rex` (Rex session
+      snapshots), Forgejo, Jellyfin, Sonarr, Radarr,
       Prowlarr, qBittorrent, Syncthing, Grafana, ntfy (user DB) state,
       Open WebUI (chats, prompts, uploads), and `/var/lib/secrets` (Grafana's
       secret key can't be regenerated).

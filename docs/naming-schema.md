@@ -205,8 +205,9 @@ Only tagged devices can host Tailscale Services, so the first Tier 1 application
 
 Every application binds to `127.0.0.1` and is exposed only through `tailscale serve`, which serves it over HTTPS with the node's certificate. Otherwise it also listens on whatever network the laptop is connected to. On NixOS, add it to `homelab.tailscaleServe` (`modules/system/tailscale-serve.nix`) and leave the application's `openFirewall` option off. Never let an application listen on all interfaces: Serve needs the same port on the tailnet address, and an application on `0.0.0.0` takes it.
 
-Two exceptions to `127.0.0.1`, both still exposed only through Serve:
+Three exceptions to `127.0.0.1`, all still exposed only through Serve:
 
+- **Unix socket only.** Rex has no TCP listener: `rex.service` listens on `/run/rex/server.sock`, and `services.rex.tailscaleServe` generates its own Serve unit for `unix:/run/rex/serve.sock` rather than using `homelab.tailscaleServe`.
 - **Called from the VPN namespace.** Prowlarr runs inside the Mullvad namespace and calls Sonarr and Radarr, so those bind to the bridge address `192.168.15.5` instead, with their ports allowed on `mullvad-br` only.
 - **Inside the VPN namespace.** qBittorrent and Prowlarr listen on `192.168.15.1`, and Serve forwards to that address over the bridge. The namespace's `accessibleFrom` is empty. Its `portMappings` exist only because a mapping is what opens the `to` port in the namespace's own firewall; each maps from an unused host port (18090, 19696), since a host-side forward on the app's own port would catch tailnet traffic before Serve sees it.
 
@@ -218,13 +219,14 @@ SSH is the one service left open to the LAN on purpose, as the way in if Tailsca
 
 ### Port registry
 
-Each application keeps a fixed local port, and ports never conflict on the same node. In Tier 2, the tailnet port matches the local port. Tier 1 Tailscale Services use HTTPS on 443. If an application moves to another host, it keeps its local port.
+Each application keeps a fixed local port, and ports never conflict on the same node. In Tier 2, the tailnet port matches the local port; Rex is the exception, serving a Unix socket with no local TCP port. Tier 1 Tailscale Services use HTTPS on 443. If an application moves to another host, it keeps its local port.
 
 | Application   | Local port | Tailnet port | Tier   | Address                                             | Notes |
 |---------------|------------|--------------|--------|-----------------------------------------------------|-------|
 | ntfy          | 2586       | 2586         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:2586` | Serve → `127.0.0.1` |
 | Forgejo       | 3000       | 3000         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:3000` | Serve → `127.0.0.1` |
 | Grafana       | 3001       | 3001         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:3001` | Serve → `127.0.0.1` |
+| Rex           | —          | 7297         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:7297` | Serve → `unix:/run/rex/serve.sock`; no TCP listener |
 | Radarr        | 7878       | 7878         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:7878` | Serve → `192.168.15.5` (bridge, for Prowlarr) |
 | Homepage      | 8082       | 8082         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8082` | Serve → `127.0.0.1` |
 | Open WebUI    | 8080       | 8080         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8080` | Serve → `127.0.0.1` |
