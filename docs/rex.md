@@ -7,7 +7,7 @@ Rex runs as a system service on `lap-t480-01` under `v`, with state in
 https://lap-t480-01.gentoo-fahrenheit.ts.net:7297
 ```
 
-`hosts/homelab/default.nix` holds the configuration. There is no separate
+`modules/system/rex.nix` holds the configuration. There is no separate
 `rex` tailnet device. The vendor flake is unfree; it allows only `rex`.
 
 ## Access
@@ -59,6 +59,5 @@ upgrades as disruptive.
 
 ## Removing
 
-Remove the `services.rex` block and the `inputs.rex.nixosModules.default` import
-from `hosts/homelab/default.nix`, then `make switch`. `/var/lib/rex` remains
-until deleted.
+Remove `../../modules/system/rex.nix` from `hosts/homelab/default.nix`, then
+`make switch`. `/var/lib/rex` remains until deleted.
