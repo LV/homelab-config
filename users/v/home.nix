@@ -1,5 +1,9 @@
 { pkgs, ... }:
 
+let
+  # VictoriaDynamics identity, applied by the `includes` entry below.
+  workEmail = "luis@victoriadynamics.com";
+in
 {
   imports = [
     ../../modules/home/notify.nix
@@ -60,7 +64,22 @@
 
     git = {
       enable = true;
-      settings.init.defaultBranch = "main";
+      settings = {
+        init.defaultBranch = "main";
+        user = {
+          name = "Luis Victoria";
+          email = "v@luis.vi";
+        };
+      };
+
+      # Per-directory overrides. A trailing `/` means the directory and
+      # everything below it, since Git appends `**` to the pattern.
+      includes = [
+        {
+          condition = "gitdir:~/Dev/VictoriaDynamics/";
+          contents.user.email = workEmail;
+        }
+      ];
     };
   };
 }
