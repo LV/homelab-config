@@ -29,11 +29,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796350529,
-        "narHash": "sha256-rGiD0Lyd9Dz0i4QA7dnSLcOQ1aNuugSffBTJvZ946QU=",
+        "lastModified": 1796782389,
+        "narHash": "sha256-r5dJXALyUcjlQjprNXD/V3YFfDKBIUXehL8DgWg2Xk0=",
         "owner": "sadjow",
         "repo": "codex-cli-nix",
-        "rev": "36c2183cc060813fdd4259c8e7f536fef929ae1b",
+        "rev": "154f2d9382d1749fb67b2178a0c1ed5686229d13",
         "type": "github"
       },
       "original": {
@@ -45,11 +45,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1795755107,
-        "narHash": "sha256-Up6WFTwqI1Qh8EKBzn7b2f23FP0V63Mw4QFNne1D5ss=",
+        "lastModified": 1796758136,
+        "narHash": "sha256-DzL4MDt7ECFu7hDG2X7PKZCf/reqOZW/ZfFV2YbqD7Y=",
         "owner": "LV",
         "repo": "dotfiles",
-        "rev": "757ec848ac4c90dccd00021fcb14a6398c7a748e",
+        "rev": "5be1f5e3df73b5c9905d2edd82f6c8b688c9b276",
         "type": "github"
       },
       "original": {
