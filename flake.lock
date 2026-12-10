@@ -45,11 +45,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1796842490,
-        "narHash": "sha256-PxpF7G+GlNQiUUESo7Vk2xYhLeZL871gvNPNoqNKXhA=",
+        "lastModified": 1796862567,
+        "narHash": "sha256-AvXnTQ2z3EECTJXWRfWohPjtJ+x+eHtuWG5yrVFJbYY=",
         "owner": "LV",
         "repo": "dotfiles",
-        "rev": "43d93e1e3566f40c3e9013f482504268b4cac11c",
+        "rev": "462de41e4a561a809bd613592c4aee417c97e062",
         "type": "github"
       },
       "original": {
