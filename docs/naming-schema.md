@@ -228,13 +228,15 @@ Each application keeps a fixed local port, and ports never conflict on the same 
 | Grafana       | 3001       | 3001         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:3001` | Serve → `127.0.0.1` |
 | Rex           | —          | 7297         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:7297` | Serve → `unix:/run/rex/serve.sock`; no TCP listener |
 | Radarr        | 7878       | 7878         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:7878` | Serve → `192.168.15.5` (bridge, for Prowlarr) |
-| Homepage      | 8082       | 8082         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8082` | Serve → `127.0.0.1` |
 | Open WebUI    | 8080       | 8080         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8080` | Serve → `127.0.0.1` |
+| Homepage      | 8082       | 8082         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8082` | Serve → `127.0.0.1` |
+| Excalidraw    | 8085       | 8085         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8085` | Serve → `127.0.0.1` (Podman container) |
 | qBittorrent   | 8090       | 8090         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8090` | Serve → `192.168.15.1` (Mullvad VPN namespace) |
 | Jellyfin      | 8096       | 8096         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8096` | Serve → `127.0.0.1` (bind address set in Jellyfin's UI) |
 | Syncthing GUI | 8384       | 8384         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8384` | Serve → `127.0.0.1`; GUI password in `/var/lib/secrets/syncthing-gui-password`, set by hand |
 | SearXNG       | 8888       | —            | 3      | —                                                   | Search backend for Open WebUI only; not served |
 | Sonarr        | 8989       | 8989         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:8989` | Serve → `192.168.15.5` (bridge, for Prowlarr) |
+| Prometheus    | 9090       | 9090         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:9090` | Serve → `127.0.0.1` |
 | Prowlarr      | 9696       | 9696         | 2      | `https://lap-t480-01.gentoo-fahrenheit.ts.net:9696` | Serve → `192.168.15.1` (Mullvad VPN namespace) |
 
 Add a row before deploying each application.
@@ -245,6 +247,10 @@ System ports that aren't applications, listed so new ports never conflict with t
 |---------|--------------------|------------------------------------------|----------|
 | 22      | TCP                | SSH                                      | All interfaces (LAN on purpose) |
 | 7359    | UDP                | Jellyfin server discovery                | Firewalled |
+| 8000    | TCP                | `alertmanager-ntfy` webhook bridge       | `127.0.0.1` only |
+| 9093    | TCP                | Alertmanager                             | `127.0.0.1` only |
+| 9100    | TCP                | Prometheus `node_exporter`               | `127.0.0.1` only |
+| 9633    | TCP                | Prometheus `smartctl_exporter`           | `127.0.0.1` only |
 | 18090   | TCP                | VPN namespace forward → qBittorrent 8090 | Unused on purpose; only opens 8090 in the namespace firewall |
 | 19696   | TCP                | VPN namespace forward → Prowlarr 9696    | Unused on purpose; only opens 9696 in the namespace firewall |
 | 21027   | UDP                | Syncthing local discovery                | LAN |
