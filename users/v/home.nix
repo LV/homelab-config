@@ -11,6 +11,7 @@ in
     ../../modules/home/dotfiles.nix
     ../../modules/home/claude-code.nix
     ../../modules/home/codex.nix
+    ../../modules/home/antigravity-cli.nix
     ../../modules/home/pi.nix
     ../../modules/home/tmux.nix
     ../../modules/home/neovim.nix

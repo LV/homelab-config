@@ -21,6 +21,11 @@
       url = "github:sadjow/codex-cli-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Prebuilt and unfree; the upstream flake enables allowUnfree internally.
+    antigravity-cli = {
+      url = "github:Hy4ri/antigravity-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Prebuilt and unfree; the vendor flake permits only `rex`.
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";

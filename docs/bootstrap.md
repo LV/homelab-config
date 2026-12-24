@@ -36,10 +36,32 @@ enter the one-time code. A closing `config.yml: read-only file system` error is
 expected: Home Manager owns that file, and the login is still saved. Set `gh`
 options in `programs.gh.settings`, not with `gh config set`.
 
+## Antigravity CLI
+
+- **Installed by:** Home Manager (`programs.antigravity-cli`)
+- **Auth:** Google account via `agy login --no-browser`; not managed by Nix
+
+```bash
+agy login --no-browser   # open the printed URL in a browser elsewhere, paste the code back
+agy login --status
+```
+
+To bill against a personal Gemini API key instead, set `modelProvider` to
+`"gemini"` in `~/.gemini/antigravity-cli/settings.json` and export
+`GEMINI_API_KEY` at runtime (see [the docs](https://antigravity.google/docs/install#using-a-gemini-api-key)).
+
+On first launch, the wrapper adds read-only Nix store and profile rules to
+`permissions.allow` in `~/.gemini/antigravity-cli/settings.json` so `agy`'s
+Linux sandbox can run Nix binaries. To also allow `nix` commands (e.g.
+`make lint`, `nix build`) inside the sandbox, replace `read_file(/nix/store)`
+and `read_file(/nix/var/nix/profiles)` with `read_file(/nix)`.
+
 ## Verify
 
 ```bash
 which claude   # in ~/.local/bin
 claude --version
 gh auth status
+agy --version
+agy login --status
 ```

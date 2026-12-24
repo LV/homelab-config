@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "antigravity-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798062494,
+        "narHash": "sha256-xpeKdbrfFrchxZMcsqEy07MUxSKlP90p0diof3HTXLU=",
+        "owner": "Hy4ri",
+        "repo": "antigravity-flake",
+        "rev": "8337802a0fba1da4d922380663ce1f899581ad00",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Hy4ri",
+        "repo": "antigravity-flake",
+        "type": "github"
+      }
+    },
     "claude-code": {
       "inputs": {
         "nixpkgs": [
@@ -156,6 +176,7 @@
     },
     "root": {
       "inputs": {
+        "antigravity-cli": "antigravity-cli",
         "claude-code": "claude-code",
         "codex": "codex",
         "dotfiles": "dotfiles",
