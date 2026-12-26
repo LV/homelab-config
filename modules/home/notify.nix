@@ -14,10 +14,12 @@ let
       message="''${*:-Done}"
 
       curl -fsS \
-        -H "Authorization: Bearer $(< "$token_file")" \
+        -K - \
         -H "Title: $HOSTNAME" \
         -d "$message" \
-        https://lap-t480-01.gentoo-fahrenheit.ts.net:2586/homelab > /dev/null
+        https://lap-t480-01.gentoo-fahrenheit.ts.net:2586/homelab > /dev/null <<EOF
+      header = "Authorization: Bearer $(< "$token_file")"
+      EOF
     '';
   };
 in

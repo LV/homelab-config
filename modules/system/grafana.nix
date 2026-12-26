@@ -9,7 +9,10 @@ let
   # can no longer decrypt what it stored with the old one
   generateSecrets = pkgs.writeShellApplication {
     name = "grafana-secrets";
-    runtimeInputs = [ pkgs.openssl ];
+    runtimeInputs = with pkgs; [
+      coreutils
+      openssl
+    ];
     text = ''
       install -d -m 700 ${secretsDir}
       umask 077
