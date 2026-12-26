@@ -54,26 +54,3 @@ After `make switch`, check the following on the actual clients:
 6. **Physical console:** outside tmux with `TERM=linux`, copy text, then run
    `pasta; printf '\n'`. There should be no visible escape sequences. Verify
    Neovim's explicit clipboard registers also work via the saved file.
-
-## Automated smoke tests
-
-New files must be tracked by Git before ordinary `.#…` flake commands can see
-this module. Alternatively use the explicit `path:.` flake reference while
-working on untracked files.
-
-```bash
-dotfiles=$(nix eval --raw --impure --expr \
-  '(builtins.getFlake ("path:" + toString ./.)).inputs.dotfiles.outPath')
-init=$(mktemp --suffix=.lua)
-nix eval --raw \
-  'path:.#nixosConfigurations.homelab.config.home-manager.users.v.programs.neovim.initLua' \
-  > "$init"
-python3 tests/clipboard.py "$dotfiles/bin/copy" "$dotfiles/bin/pasta" "$init"
-rm -f "$init"
-```
-
-Tests use temporary state directories and isolated pseudo-terminals, not your
-real clipboard. They cover local save/read, permissions, newline stripping,
-Unicode, empty input, missing state, console/no-terminal fallback, OSC 52 output
-including a 256 KiB payload, and Neovim register integration with captured UI
-clipboard messages. Actual terminal acceptance and multi-client forwarding still require the manual checks above.

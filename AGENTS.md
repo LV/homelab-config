@@ -27,7 +27,6 @@ This flake manages the `homelab` NixOS host and its Home Manager users. The conf
 | `users/<name>/default.nix` | NixOS account identity: UID when needed, groups, SSH keys, and lingering. Do not put personal packages or program configuration here. |
 | `users/<name>/home.nix` | That user's Home Manager composition and genuinely user-specific settings: home-module imports, personal packages, shell settings, and `home.stateVersion`. Reusable tools belong in `modules/home/`. |
 | `scripts/` | Standalone helper programs referenced by modules, not a place for NixOS or Home Manager configuration. |
-| `tests/` | Focused test programs and fixtures. Add or update relevant tests when changing tested behavior. |
 | `docs/` | Operating instructions, service-specific notes, secrets locations, naming and port registries, and plans. Update the relevant documentation when changing behavior or operational procedures. |
 | `.forgejo/workflows/` | Forgejo CI build and lint definitions. Keep local validation consistent with these jobs. |
 | `Makefile` | Rebuild, formatting, lint, and flake-update entry points. |
@@ -52,6 +51,6 @@ make lint
 nix build --no-link .#nixosConfigurations.homelab.config.system.build.toplevel
 ```
 
-`make lint` checks formatting, Statix, deadnix, and the flake. The build command matches CI. Run focused tests under `tests/` when they cover the changed area. Add new files to the Git index with `git add`, or mark them intent-to-add with `git add -N`, before flake evaluation; neither requires committing them.
+`make lint` checks formatting, Statix, deadnix, and the flake. The build command matches CI. Add new files to the Git index with `git add`, or mark them intent-to-add with `git add -N`, before flake evaluation; neither requires committing them.
 
 `make test` activates a configuration without making it the boot default. It remains active until another activation or reboot; rebooting returns to the boot default. `make switch` activates it persistently. Do not run either without an explicit request to change the running system.
