@@ -26,7 +26,7 @@ _:
 
   systemd.services = {
     # syncthing-init hashes the password and sets it through the REST API.
-    # The password is chosen by hand; see docs/naming-schema.md
+    # The password is chosen by hand; see docs/secrets.md
     syncthing-init.serviceConfig.LoadCredential = [
       "gui-password:/var/lib/secrets/syncthing-gui-password"
     ];

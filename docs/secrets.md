@@ -173,3 +173,16 @@ SEARXNG_SECRET_KEY=<paste>
 
 Hex only: the value is substituted into a JSON document, so quotes or `$`
 characters would break the settings file.
+
+## Syncthing
+
+- **Path:** `/var/lib/secrets/syncthing-gui-password`
+- **What:** the GUI password for user `v`, alone on one line (hashed and set via
+  the REST API by `syncthing-init.service`)
+- **Used by:** `syncthing` module (systemd credential `gui-password`)
+
+```bash
+sudo install -d -m 700 /var/lib/secrets
+sudo sh -c 'umask 077; cat > /var/lib/secrets/syncthing-gui-password'
+# enter chosen password, Enter, Ctrl+D
+```

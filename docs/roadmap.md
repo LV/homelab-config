@@ -34,8 +34,9 @@
   - Collect Claude and Codex credit usage (a `/status`-style check) into
     Prometheus; graph it in Grafana
   - Window starter: once usage refreshes, send a minimal prompt ("Say
-    hello") so the 4-hour window starts right away and resets sooner
-    after heavy use. Currently done by hand
+    hello") so the usage window starts right away and resets sooner
+    after heavy use. Implemented for Codex in `scripts/codex-kickstart.pl`
+    (timer paused while subscription is inactive); still manual for Claude
 - [ ] **Immich** (self-hosted Google Photos) — `services.immich`, iPhone
       auto-upload, library on its own path under `/srv`. Only after backups:
       photos are irreplaceable. Add its library + Postgres dump to restic
