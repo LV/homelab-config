@@ -10,7 +10,7 @@
     bridgeAddress = "192.168.15.5";
     # No outside sources: the host reaches the namespace over the bridge, and
     # the tailnet goes through Serve
-    accessibleFrom = [ ];
+    allowedIngress = [ ];
     # A mapping is the only way to open its `to` port in the namespace's own
     # firewall, which the host (Serve, Sonarr, Radarr) needs. Its `from` port
     # is deliberately unused: a host-side forward on 8090 would catch

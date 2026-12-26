@@ -209,7 +209,7 @@ Three exceptions to `127.0.0.1`, all still exposed only through Serve:
 
 - **Unix socket only.** Rex has no TCP listener: `rex.service` listens on `/run/rex/server.sock`, and `services.rex.tailscaleServe` generates its own Serve unit for `unix:/run/rex/serve.sock` rather than using `homelab.tailscaleServe`.
 - **Called from the VPN namespace.** Prowlarr runs inside the Mullvad namespace and calls Sonarr and Radarr, so those bind to the bridge address `192.168.15.5` instead, with their ports allowed on `mullvad-br` only.
-- **Inside the VPN namespace.** qBittorrent and Prowlarr listen on `192.168.15.1`, and Serve forwards to that address over the bridge. The namespace's `accessibleFrom` is empty. Its `portMappings` exist only because a mapping is what opens the `to` port in the namespace's own firewall; each maps from an unused host port (18090, 19696), since a host-side forward on the app's own port would catch tailnet traffic before Serve sees it.
+- **Inside the VPN namespace.** qBittorrent and Prowlarr listen on `192.168.15.1`, and Serve forwards to that address over the bridge. The namespace's `allowedIngress` is empty. Its `portMappings` exist only because a mapping is what opens the `to` port in the namespace's own firewall; each maps from an unused host port (18090, 19696), since a host-side forward on the app's own port would catch tailnet traffic before Serve sees it.
 
 Behind Serve, every request reaches an application from a local or private address, so never enable "skip login for local addresses" options (the *arr apps' "Disabled for Local Addresses", qBittorrent's authentication bypass).
 
