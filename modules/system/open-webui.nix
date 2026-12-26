@@ -1,8 +1,8 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
   port = 8080;
-  host = "lap-t480-01.gentoo-fahrenheit.ts.net";
+  host = config.homelab.tailnetHost;
   searxPort = 8888;
 
   # OpenCode Go serves every chat model over the OpenAI Chat Completions API,

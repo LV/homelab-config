@@ -27,6 +27,14 @@ let
       };
     }
   );
+
+  rexServe = lib.attrByPath [ "rex" "tailscaleServe" ] null config.services;
+  servedPorts =
+    (lib.mapAttrsToList (_: serve: serve.port) config.homelab.tailscaleServe)
+    ++ lib.optional (rexServe != null && rexServe.enable) rexServe.httpsPort;
+  duplicatePorts = lib.attrNames (
+    lib.filterAttrs (_: entries: builtins.length entries > 1) (builtins.groupBy toString servedPorts)
+  );
 in
 {
   options.homelab.tailscaleServe = lib.mkOption {
@@ -48,22 +56,31 @@ in
     '';
   };
 
-  config.systemd.services = lib.mapAttrs' (
-    name: serve:
-    lib.nameValuePair "tailscale-serve-${name}" {
-      description = "Expose ${name} on the tailnet with Tailscale Serve";
-      after = [ "tailscaled.service" ];
-      wants = [ "tailscaled.service" ];
-      wantedBy = [ "multi-user.target" ];
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-        ExecStartPre = "${tailscale} wait";
-        ExecStart = "${locked} serve --bg --yes --https=${toString serve.port} ${serve.target}";
-        ExecStop = "${locked} serve --https=${toString serve.port} off";
-        Restart = "on-failure";
-        RestartSec = "10s";
-      };
-    }
-  ) config.homelab.tailscaleServe;
+  config = {
+    assertions = [
+      {
+        assertion = duplicatePorts == [ ];
+        message = "Duplicate Tailscale Serve port(s): ${lib.concatStringsSep ", " duplicatePorts}";
+      }
+    ];
+
+    systemd.services = lib.mapAttrs' (
+      name: serve:
+      lib.nameValuePair "tailscale-serve-${name}" {
+        description = "Expose ${name} on the tailnet with Tailscale Serve";
+        after = [ "tailscaled.service" ];
+        wants = [ "tailscaled.service" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStartPre = "${tailscale} wait";
+          ExecStart = "${locked} serve --bg --yes --https=${toString serve.port} ${serve.target}";
+          ExecStop = "${locked} serve --https=${toString serve.port} off";
+          Restart = "on-failure";
+          RestartSec = "10s";
+        };
+      }
+    ) config.homelab.tailscaleServe;
+  };
 }

@@ -1,7 +1,7 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
-  host = "lap-t480-01.gentoo-fahrenheit.ts.net";
+  host = config.homelab.tailnetHost;
 in
 {
   homelab.tailscaleServe.homepage = 8082;

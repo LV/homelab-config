@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
   port = 3001;
-  host = "lap-t480-01.gentoo-fahrenheit.ts.net";
+  host = config.homelab.tailnetHost;
   secretsDir = "/var/lib/secrets";
 
   # Creates each secret once; never overwrite the secret key, or Grafana
