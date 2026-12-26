@@ -9,6 +9,7 @@ in
     ../../modules/home/notify.nix
     ../../modules/home/clipboard.nix
     ../../modules/home/dotfiles.nix
+    ../../modules/home/agents.nix
     ../../modules/home/claude-code.nix
     ../../modules/home/codex.nix
     ../../modules/home/antigravity-cli.nix

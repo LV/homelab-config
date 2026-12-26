@@ -54,8 +54,10 @@ upgrades as disruptive.
 
 ## Agents
 
-`rex skill setup` is manual. Run it with `--dry-run` first, because
-`~/.pi/agent` is Home-Manager-managed.
+`rex skill setup` is manual. Run it with `--dry-run` first: Home Manager owns
+`~/.pi/agent/AGENTS.md` and individual dotfiles skill links under
+`~/.agents/skills/`, `~/.claude/skills/`, and `~/.gemini/config/skills/`,
+while leaving the parent `skills/` directories writable for tools like `rex`.
 
 ## Removing
 

@@ -127,10 +127,10 @@ text ends up:
 | files | text only | a folder with `SKILL.md` plus supporting files, importable as-is |
 
 For instruction-only text that is already a `SKILL.md` in the dotfiles under
-`config/pi/skills/` — the tree `modules/home/pi.nix` installs — import the
-folder as a Skill rather than pasting a copy into a Prompt: one artifact, system
--level authority, and the transcript stays readable. Use a Prompt when the `/`
-trigger matters or the text is a snippet to edit before sending.
+`config/agents/skills/` — the tree `modules/home/agents.nix` installs — import
+the folder as a Skill rather than pasting a copy into a Prompt: one artifact,
+system-level authority, and the transcript stays readable. Use a Prompt when the
+`/` trigger matters or the text is a snippet to edit before sending.
 
 Skills that are not mentioned contribute only a name and description line to
 the system prompt, so keeping several around costs almost nothing.
