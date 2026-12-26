@@ -23,6 +23,7 @@
     ../../modules/system/sonarr.nix
     ../../modules/system/syncthing.nix
     ../../modules/system/tailscale-serve.nix
+    ../../modules/system/vpn.nix
   ];
 
   boot.loader.grub = {
